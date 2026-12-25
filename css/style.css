@@ -129,8 +129,8 @@ a:hover { color: var(--terracotta); }
 }
 
 .nav-brand img {
-  width: 1.75em;
-  height: 1.75em;
+  width: 2em;
+  height: 2em;
   flex-shrink: 0;
 }
 
