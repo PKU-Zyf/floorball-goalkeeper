@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="软式曲棍球（floorball）守门员技术——教材翻译、教学视频与实战经验">
-  <title>软曲守门技术 — Floorball Goalkeeping</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="北京大学软式曲棍球队门将学习资料，收录中英对照教材、教学视频和门将复盘手册。">
+  <title>软曲守门技术｜Floorball Goalkeeping</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <style>
     /* --- 主页装饰 --- */
     /* Hero 背景：添加细微几何纹理 */
@@ -70,43 +70,9 @@
       margin: 0.6rem auto 0;
     }
 
-    /* 描述文字区域微妙的边框 */
-    .desc {
-      position: relative;
-      padding: 0.8rem 1.5rem;
-    }
-    .desc::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(139, 168, 136, 0.15);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-
-    /* 首屏可直接进入已有的器材和动作章节。 */
-    .hero { min-height: auto; padding: 6.75rem 1.5rem 5rem; }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 1.125rem;
-    }
-    .hero-actions a {
-      margin: .375rem;
-      border: 1px solid var(--sage-dark);
-      border-radius: 2rem;
-      padding: 0.55rem 1.35rem;
-      font-weight: 500;
-    }
-    .hero-actions a:first-child,
-    .hero-actions a:hover,
-    .hero-actions a:focus {
-      background: var(--sage-dark);
-      color: var(--white);
-    }
-    .hero-actions a:first-child:hover,
-    .hero-actions a:first-child:focus { background: var(--text); }
+    .hero { min-height: auto; padding: 7.5rem 1.5rem 5rem; }
+    .hero .subtitle { margin-bottom: 1rem; }
+    .hero .desc { letter-spacing: .05em; }
     .hero-scroll {
       bottom: 1.35rem;
       flex-direction: row-reverse;
@@ -182,13 +148,7 @@
       padding: clamp(1.25rem, 2.2vw, 1.75rem);
     }
     .card .card-action { margin-top: auto; }
-    .card .status {
-      margin-left: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-light);
-      vertical-align: middle;
-    }
+    .card-body p { text-wrap: pretty; }
 
     /* 卡片标题装饰小点 */
     .card-body h3 {
@@ -334,9 +294,7 @@
       .hero { padding: 6.5rem 1rem 4.75rem; }
       .hero h1 { font-size: clamp(1.48rem, 7.5vw, 2.15rem); }
       .hero .subtitle { font-size: 1rem; margin-bottom: 0.75rem; }
-      .hero .desc { padding: 0.5rem; }
-      .hero-actions { margin-top: 0.75rem; }
-      .hero-actions a { font-size: 0.93rem; padding: 0.55rem 1.1rem; }
+      .hero .desc { letter-spacing: .02em; }
       .hero-scroll { bottom: 1rem; }
       #theory-section { padding-top: 1rem; }
       .cards-grid { grid-template-columns: 1fr; }
@@ -348,7 +306,6 @@
       h1::after { display: none; }
       .section-divider::before,
       .section-divider::after { display: none; }
-      .desc::before { display: none; }
       .card-body h3 { padding-left: 0; }
       .card-body h3::before { display: none; }
     }
@@ -359,7 +316,7 @@
 <!-- 导航栏 -->
 <nav class="nav" id="nav" aria-label="主导航">
   <div class="nav-inner">
-    <a href="./" class="nav-brand">🥅 软曲守门技术</a>
+    <a href="./" class="nav-brand"><img src="favicon.svg?v=2" alt="" width="30" height="30">软曲守门技术</a>
     <ul class="nav-links">
       <li><a href="theory/">教材</a></li>
       <li><a href="videos/">视频</a></li>
@@ -380,13 +337,7 @@
   <div class="hero-content">
     <h1>软式曲棍球守门员基础</h1>
     <p class="subtitle">Floorball Goalkeeping Fundamentals</p>
-    <p class="desc">
-      北京大学软式曲棍球队整理的门将学习资料。跟着动作分解练习移动与扑救，再用比赛录像复盘站位和判断。
-    </p>
-    <div class="hero-actions">
-      <a href="theory/iff-textbook/#ch1">第一次守门</a>
-      <a href="videos/#technique">按动作查找</a>
-    </div>
+    <p class="desc">北京大学软式曲棍球队门将学习资料</p>
   </div>
 
   <a class="hero-scroll" href="#theory-section">
@@ -417,9 +368,9 @@
         <div class="card-body">
           <h3>理论教材</h3>
           <p>
-            两本中英对照教材，从护具、热身讲到站位与扑救。训练时可对照图示布置练习。
+            两本中英对照教材，讲解门将的基本姿势、移动和选位，附动作图解与训练方法。
           </p>
-          <span class="card-action">进入学习 →</span>
+          <span class="card-action">阅读教材 →</span>
         </div>
       </a>
 
@@ -432,7 +383,7 @@
         <div class="card-body">
           <h3>教学视频</h3>
           <p>
-            从 16 个视频中找动作示范，跟练热身、跪姿移动与点球扑救，也可回看比赛片段。
+            跟着视频练习热身、跪姿移动和扑点球，看看门将在比赛中如何应对不同的射门。
           </p>
           <span class="card-action">观看视频 →</span>
         </div>
@@ -446,11 +397,11 @@
           </svg>
         </div>
         <div class="card-body">
-          <h3>实战经验<span class="status">征集中</span></h3>
+          <h3>实战经验</h3>
           <p>
-            跟着队内复盘提纲回看一次进攻，记录门将和后卫的分工，想好下次如何应对。
+            用门将复盘手册回顾训练和比赛。从一次扑救或一次出球中，找出下次训练的重点。
           </p>
-          <span class="card-action">查看复盘提纲 →</span>
+          <span class="card-action">打开复盘手册 →</span>
         </div>
       </a>
     </div>
@@ -461,7 +412,7 @@
 <section class="friends-section">
   <p class="friends-title">友情链接</p>
   <div class="friends-links">
-    <a href="https://pku-floorball.github.io/pkufloorball/htmls/3-association/2-rk-cup/25-rk-cup/main.html" target="_blank" rel="noopener">北大软曲协会 · 2025 新生杯</a>
+    <a href="https://pkufloorball.site/" target="_blank" rel="noopener">北京大学软式曲棍球协会</a>
     <a href="https://zjz1214.github.io/floorball-training/" target="_blank" rel="noopener">软式曲棍球训练手册</a>
   </div>
 </section>

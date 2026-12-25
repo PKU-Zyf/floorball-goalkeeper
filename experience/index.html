@@ -3,29 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="北京大学软式曲棍球队守门员实战经验——队内复盘提纲与投稿">
-  <title>实战经验 — 软曲守门技术</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description" content="北大软曲门将复盘手册。训练或比赛后，对照两个回合，回顾选位、扑救、沟通和出球，确定下一次练习的重点。">
+  <title>实战经验｜软曲守门技术</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=2">
   <style>
-    .match-notes {
+    .page-hero { padding: calc(var(--nav-height) + 2rem) 1rem 2rem; }
+    .page-hero .back-link { margin-bottom: 1rem; }
+    .page-hero .en-subtitle { margin-bottom: 0; }
+    .content-list { max-width: 54rem; padding: 0 var(--gutter) 4rem; }
+    .review {
       background: var(--white);
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
-      padding: clamp(1.25rem, 4vw, 2.5rem);
+      padding: clamp(1.15rem, 4.5vw, 2.75rem);
+      overflow-wrap: anywhere;
     }
-    .match-notes h2 { font-size: 1.4rem; color: var(--sage-dark); }
-    .match-notes .intro { margin: 0.75rem 0 1.5rem; }
-    .match-notes ol { padding-left: 1.6rem; }
-    .match-notes li { padding-left: 0.25rem; margin-bottom: 1.1rem; }
-    .match-notes li::marker { color: var(--sage-dark); font-weight: 600; }
-    .match-notes p { color: var(--text-light); }
-    .match-notes aside { border-top: 1px solid var(--cream-dark); margin-top: 1.5rem; padding-top: 1rem; }
-    .match-notes aside p { margin-bottom: 0; }
-    .match-notes .reading { margin-bottom: 0; font-size: 0.92rem; }
-    .match-notes a { text-decoration: underline; text-underline-offset: 0.2em; }
-    @media (max-width: 768px) {
-      .content-list { padding-left: 1rem; padding-right: 1rem; }
+    .review h2, .review h3 { color: var(--sage-dark); }
+    .review h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); margin-bottom: .65rem; }
+    .review h3 {
+      font-size: 1.18rem;
+      margin: 1.8rem 0 .75rem;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    .review p, .review dd { text-wrap: pretty; }
+    .review p:last-child { margin-bottom: 0; }
+    .review a, .contribute a {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      text-decoration-thickness: 1px;
+    }
+    .review header { border-bottom: 1px solid var(--cream-dark); padding-bottom: 1.25rem; }
+    .review header p { color: var(--text-light); }
+    .review h3 span {
+      color: var(--terracotta);
+      font-family: var(--font-en-heading);
+      font-variant-numeric: lining-nums;
+      margin-right: .65rem;
+    }
+    .prompts > div {
+      display: grid;
+      grid-template-columns: 5em 1fr;
+      column-gap: 1em;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .prompts > div:first-child { padding-top: 0; }
+    .prompts dt { font-weight: 600; }
+    .prompts dd a { white-space: nowrap; }
+    .note {
+      border-left: .2rem solid var(--sage);
+      padding: .85rem 1.15rem;
+      background: #f1f5ef;
+      border-radius: 0 .5rem .5rem 0;
+    }
+    .examples {
+      margin-top: 1.8rem;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .examples h3 { margin: 1.35rem 0 .45rem; font-size: 1.05rem; }
+    .examples a { display: inline-block; margin-right: 1rem; font-size: .92rem; }
+    .examples h3 span { font: inherit; font-size: .88rem; }
+    .sources, .contribute { font-size: .91rem; color: var(--text-light); }
+    .sources { border-top: 1px solid var(--cream-dark); padding-top: 1rem; margin-top: 1.4rem; }
+    .contribute { margin: 1.4rem .3rem 0; }
+    @media (max-width: 580px) {
+      .page-hero { padding-top: calc(var(--nav-height) + 1.25rem); padding-bottom: 1.5rem; }
+      .prompts > div { display: block; }
+      .prompts dt { margin-bottom: .2rem; }
+      .note { padding: .75rem .85rem; }
     }
   </style>
 </head>
@@ -33,7 +80,7 @@
 
 <nav class="nav" id="nav" aria-label="主导航">
   <div class="nav-inner">
-    <a href="../" class="nav-brand">🥅 软曲守门技术</a>
+    <a href="../" class="nav-brand"><img src="../favicon.svg?v=2" alt="" width="30" height="30">软曲守门技术</a>
     <ul class="nav-links">
       <li><a href="../theory/">教材</a></li>
       <li><a href="../videos/">视频</a></li>
@@ -46,27 +93,80 @@
 <header class="page-hero">
   <a href="../" class="back-link">← 返回首页</a>
   <h1>实战经验</h1>
-  <p class="en-subtitle">Practical Experience &amp; Match Notes</p>
-  <p class="desc" style="max-width:600px;margin:1rem auto 0;color:var(--text-light);">
-    <strong>队内笔记征集中</strong>。欢迎北大软式曲棍球男、女队的门将和队友一起复盘。
-  </p>
+  <p class="en-subtitle" lang="en">Goalkeeper Review Guide</p>
 </header>
 
 <main class="content-list">
-  <article class="match-notes">
-    <h2>队内复盘提纲 · 一次二打一</h2>
-    <p class="intro">从录像中选一次对方二打一的快攻。先暂停在持球人准备传球或射门的一刻，分别记下门将和后卫当时的判断，再看结果。</p>
-    <ol>
-      <li><strong>比赛和时间点</strong><p>比赛日期、节次、录像时间、当时比分。进攻从哪一侧发起？</p></li>
-      <li><strong>门前站位</strong><p>持球人和接应者分别在哪里？门将离球门线多远？后卫站在哪条线路上？</p></li>
-      <li><strong>判断与沟通</strong><p>后卫准备封射门还是封传球？门将看到了什么、听到了什么口令，何时开始移动？</p></li>
-      <li><strong>结果与调整</strong><p>对手最终怎样处理球？下一次遇到同样的局面，想保留哪个动作、调整哪个选择？把它写成下一次训练能检验的目标。</p></li>
-    </ol>
-    <p class="reading">对照阅读　<a href="../theory/goalkeeper-playbook/#sec-6-3">《守门员宝典》6.3</a>　·　<a href="../theory/iff-textbook/#drill-24">IFF 练习 24</a>　·　<a href="../videos/#matches">实战视频</a></p>
-    <aside>
-      <p>投稿请在 <a href="https://github.com/PKU-Zyf/floorball-goalkeeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 新建一条笔记，标题注明「实战复盘」。内容会公开显示，请隐去个人联系方式和不便公开的队内信息。</p>
-    </aside>
+  <article class="review" aria-labelledby="guide">
+    <header>
+      <h2 id="guide">门将复盘手册</h2>
+      <p>每次选两个相似的回合，找出一个值得保留的做法，定下一个训练重点。</p>
+    </header>
+
+    <section>
+      <h3><span>01</span>先看当时的选择，再看结果</h3>
+      <p><strong>训练后</strong>，对比同一练习的第一组和最后一组。<strong>比赛后</strong>，选一个应对得当的回合，再选一个让你犹豫的回合。两次都扑出了球，也值得比较。</p>
+      <p>在对手传球或射门前暂停录像，说出当时看到了什么、打算怎么做，再看结果。没有录像，就和队友分别画出当时球和人的位置。</p>
+    </section>
+
+    <section>
+      <h3><span>02</span>两个回合从哪一步开始不同？</h3>
+      <p>只看与这次攻防有关的环节。比如，没赶上横传后的射门，先看自己何时发现了接应人，再看横移速度。</p>
+      <dl class="prompts">
+        <div>
+          <dt>观察</dt>
+          <dd>对手接球前，我注意到远门柱的接应人了吗？<a href="../theory/iff-textbook/#iff-8-3-3">视线被挡</a>时，我从哪一侧重新看清了球和杆头？</dd>
+        </div>
+        <div>
+          <dt>沟通</dt>
+          <dd>后卫封的是射门还是传球？我的<a href="../theory/goalkeeper-playbook/#sec-6-11">口令</a>喊得够早吗？队友听到后做了什么？</dd>
+        </div>
+        <div>
+          <dt>选位与移动</dt>
+          <dd>从球的位置看，近角和远角各露出多少？以当时的<a href="../theory/goalkeeper-playbook/#sec-5-3-2">站位深度</a>，遇到横传还赶得及移向另一侧吗？</dd>
+        </div>
+        <div>
+          <dt>扑救</dt>
+          <dd>射手出杆时，我的胸口朝向哪里？还能向两侧蹬地移动吗？如果提前倒向一侧，我依据什么做出<a href="../theory/goalkeeper-playbook/#sec-5-4-3">预判</a>？</dd>
+        </div>
+        <div>
+          <dt>防补射</dt>
+          <dd>第一球弹向哪里？谁先碰到球？对方补射前，我是否已经转向新的射门点？</dd>
+        </div>
+        <div>
+          <dt>出球</dt>
+          <dd>控住球时，谁有接球空间？<a href="../theory/goalkeeper-playbook/#sec-6-10">掷球</a>前，传球线路还畅通吗？队友接球后能顺势向前吗？</dd>
+        </div>
+        <div>
+          <dt>下一回合</dt>
+          <dd>失球后能否重新集中注意力？体力下降时，我是看见得晚、启动得晚，还是移动变慢了？</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h3><span>03</span>把发现写成下一次练习</h3>
+      <p>把“横移要更快”写成“对方接到横传时，我的胸口已经朝向接球人”。下次用相近的距离和传球速度再练一组，请队友帮忙计数。</p>
+      <p class="note"><strong>复盘笔记</strong>　保留____。下次遇到____时，我要____。<br>复测时，____次中有____次做到。</p>
+    </section>
+
+    <section class="examples" aria-label="复盘示例">
+      <h3 id="practice"><span>训练示例</span>挡住了第一球，没防住补射</h3>
+      <p>前后两组我都封住了近角。最后一组，球弹到侧面，我还盯着原来的射手。下次保留封近角的站位，球一弹开就转头追球，记录补射前有几次已经转向新射门点。</p>
+      <p><a href="../theory/iff-textbook/#drill-7">IFF 练习 7 · 连续扑救与复位</a> <a href="../theory/iff-textbook/#drill-17">IFF 练习 17 · 跟传球移动</a></p>
+
+      <h3 id="two-on-one"><span>比赛示例</span>二打一时，谁来封传球？</h3>
+      <p>我以为后卫会封横传，他却以为我会扑向接应人，结果两人都去封射门。下次若约定后卫封传球，我就提前喊“你封传，我防射”。每轮结束后，各自说出当时的分工，看看是否一致。</p>
+      <p><a href="../theory/goalkeeper-playbook/#sec-6-3">《守门员宝典》6.3 · 多打少快攻</a> <a href="../theory/iff-textbook/#drill-24">IFF 练习 24 · 二打一攻防</a></p>
+    </section>
+
+    <footer class="sources">
+      <p><strong>延伸阅读</strong>　选位与姿势见<a href="../theory/goalkeeper-playbook/#sec-5-3">《守门员宝典》5.3</a>，出球见<a href="../theory/iff-textbook/#drill-19">IFF 练习 19</a>。另参考 FIFA 对<a href="https://www.fifatrainingcentre.com/en/practice/futsal/coaching-tips/part-3-reading-the-game-before-intervening.php" target="_blank" rel="noopener">观察无球队员</a>和<a href="https://www.fifatrainingcentre.com/en/game/tournaments/fu20wwc/2024/post-7.php" target="_blank" rel="noopener">出球前再次观察</a>的分析，以及 Hockey Canada 关于<a href="https://www.hockeycanada.ca/en-ca/news/seven-coaching-principles-goaltending-2024-ncw" target="_blank" rel="noopener">遮挡下追踪反弹球</a>的练习。</p>
+    </footer>
   </article>
+  <aside class="contribute">
+    <p><strong>队内笔记征集中</strong>　欢迎分享训练和比赛中的体会，也可以从<a href="../videos/#matches">实战视频</a>中选一个回合复盘。请在 <a href="https://github.com/PKU-Zyf/floorball-goalkeeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 投稿，标题注明「实战复盘」。内容会公开显示，请隐去个人联系方式和不便公开的队内信息。</p>
+  </aside>
 </main>
 
 <footer class="footer">

@@ -118,10 +118,20 @@ a:hover { color: var(--terracotta); }
 }
 
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  white-space: nowrap;
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--sage-dark);
   letter-spacing: 0.04em;
+}
+
+.nav-brand img {
+  width: 1.75em;
+  height: 1.75em;
+  flex-shrink: 0;
 }
 
 .nav-links {
