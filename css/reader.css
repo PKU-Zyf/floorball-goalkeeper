@@ -1,0 +1,297 @@
+/* 两本教材共用的阅读样式 */
+:root { --chapter-height: 57px; --line: #d9d8ca; }
+body { padding-top: var(--nav-height); overflow-wrap: anywhere; }
+.page-hero { padding: clamp(2rem, 5vw, 4rem) var(--gutter) 1.75rem; }
+.page-hero h1 { font-size: clamp(1.9rem, 4.25vw, 3rem); text-wrap: balance; }
+.page-hero .back-link { margin-bottom: 1rem; }
+.page-hero .desc { font-size: .97rem; line-height: 1.8; text-wrap: pretty; }
+
+.textbook-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 50;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 10px #39342108;
+}
+.textbook-nav-inner {
+  max-width: var(--max-width);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  padding: .5rem var(--gutter);
+  font-size: .875rem;
+}
+.chapter-links {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #94aa91 transparent;
+}
+.chapter-links a + a { margin-left: 1.2rem; }
+.chapter-links a { white-space: nowrap; line-height: 40px; color: var(--text-light); }
+.chapter-links a:hover, .chapter-links a:focus-visible { color: var(--terracotta); text-decoration: underline; }
+.chapter-links a:focus-visible { outline-offset: -3px; }
+@media (min-width: 769px) { .reader-controls { margin-left: 1rem; } }
+.reader-controls { display: flex; align-items: center; flex-shrink: 0; }
+[hidden] { display: none !important; }
+.reader-controls button, dialog button {
+  color: var(--sage-dark);
+  background: transparent;
+  padding: .32rem .75rem;
+  border: none;
+  border-radius: .42rem;
+  font-weight: 600;
+  min-height: 38px;
+}
+.mode-switch { margin-left: .65rem; display: flex; padding: 2px; background: #e5e6da; border-radius: .55rem; }
+.mode-switch button { min-height: 34px; }
+.reader-controls button:hover, dialog button:hover { background: var(--sage-light); }
+.mode-switch button[aria-pressed=true] { background: var(--sage-dark); color: white; }
+#contents-button { border: 1px solid var(--sage); white-space: nowrap; }
+#contents-button::before { content: ''; display: inline-block; width: .9rem; height: .7rem; margin-right: .45rem;
+  background: linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat; border-top: 1.5px solid; border-bottom: 1.5px solid; }
+
+.chapter { max-width: var(--max-width); margin: auto; padding: 1.5rem var(--gutter); }
+.chapter + .chapter { margin-top: 1.25rem; }
+.chapter h2 { font-size: 1.65rem; color: var(--sage-dark); border-bottom: 2px solid var(--sage-light); padding-bottom: .7rem; margin-bottom: 1.5rem; }
+.chapter h3 { font-size: 1.25rem; color: var(--sage-dark); margin: 2.2rem 0 1rem; }
+.chapter h4 { font-size: 1.06rem; margin: 1.6rem 0 .75rem; }
+.chapter h5 { font-size: 1rem; color: var(--sage-dark); margin-bottom: .75rem; }
+.chapter h2, .chapter h3, .chapter h4, .chapter h5 { line-height: 1.5; text-wrap: pretty; }
+.chapter h3 span[lang=en], .chapter h4 span[lang=en] { color: var(--text-light); font-size: .88em; font-weight: 400; }
+.chapter h2 + h3 { margin-top: 0; }
+.chapter a, .page-hero .desc a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.chapter a:hover { color: var(--terracotta-dark); }
+.chapter ul, .chapter ol { margin: 0 0 1rem 1.4em; }
+.chapter li + li { margin-top: .45em; }
+.chapter sup a, .chapter .footnotes a { padding-left: .12em; padding-right: .12em; }
+.chapter sup { line-height: 0; }
+.chapter h3:target, .chapter h4:target, .chapter figure:target, .chapter .drill-card:target { outline: 2px solid var(--sage); outline-offset: 5px; border-radius: .35rem; }
+.note-box, .footnotes {
+  padding: 1rem 1.25rem;
+  margin: 1.35rem 0;
+  border-left: 3px solid var(--terracotta);
+  background: #efe7db;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: .94rem;
+}
+.note-box :last-child, .footnotes :last-child { margin-bottom: 0; }
+
+/* 每组在静态页面中已按段落配对，禁用 JS 时保留双语 */
+.bilingual {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 1.4rem;
+  margin-top: 0; margin-bottom: 1.15rem;
+}
+.bilingual > :first-child { border-right: 1px solid #b7c9b6; padding-right: 1.35rem; }
+.bilingual > div > :last-child, td :last-child { margin-bottom: 0; }
+.en, .chapter [lang=en] { color: #575546; font: .955rem/1.75 var(--font-en-body); }
+.bilingual > .zh, .bilingual > .en { min-width: 0; }
+[data-reading=zh] .bilingual, [data-reading=en] .bilingual { display: block; }
+[data-reading=zh] .bilingual > .zh, .series-card .bilingual > .zh { border: 0; padding: 0; }
+[data-reading=zh] .bilingual:not(.expanded) > .en,
+[data-reading=zh] .paired-table:not(.expanded) .en,
+[data-reading=en] .bilingual > .zh,
+[data-reading=en] .paired-table .zh { display: none; }
+[data-reading=zh] .bilingual.expanded > .en,
+[data-reading=both] .paired-table .en,
+[data-reading=zh] .paired-table.expanded .en {
+  display: block;
+  margin-top: .6rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--line);
+}
+.toggle-en {
+  display: none;
+  margin-top: .35rem;
+  border: 0;
+  padding: .15rem .35rem;
+  background: transparent;
+  color: var(--sage-dark);
+  font-size: .84rem;
+  line-height: 1.8;
+}
+[data-reading=zh] .toggle-en { display: block; }
+.toggle-en::after { content: ' ＋'; }
+.toggle-en[aria-expanded=true]::after { content: ' −'; }
+.toggle-en:hover { text-decoration: underline; }
+[data-reading=zh] .chapter, [data-reading=en] .chapter { max-width: 850px; }
+.glossary dt { font-weight: 600; color: var(--sage-dark); }
+.glossary dd { margin-top: .25rem; }
+.glossary dd + dt { margin-top: 1rem; }
+
+/* 训练卡、表格及连续动作 */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.chapter table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+.chapter th, .chapter td { padding: .58rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.chapter th { background: #dfe7db; color: #354e37; }
+.chapter table .en { font-size: .92rem; }
+.drill-card, .quality-card, .series-card {
+  min-width: 0;
+  padding: clamp(1rem, 2.8vw, 1.75rem);
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  border-radius: var(--radius);
+}
+.drill-card { margin: 1.5rem 0; border-left: 4px solid var(--sage); }
+.drill-card h3:first-child, .drill-card h4:first-child, .quality-card h4, .series-card h4 { margin-top: 0; color: var(--sage-dark); }
+.drill-meta { display: flex; flex-wrap: wrap; margin-bottom: .5rem; }
+.drill-meta span { margin: 0 .5rem .5rem 0; padding: .15rem .66rem; border-radius: 1rem; background: #eeefe8; font-size: .85rem; color: var(--text-light); }
+.drill-meta span:first-child { color: white; background: var(--sage-dark); }
+.drill-card th[scope=row] { width: 6rem; color: var(--sage-dark); background: none; padding-left: 0; }
+.drill-card td { padding-right: 0; }
+.quality-grid, .series-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.35rem; margin: 1.5rem 0; }
+.quality-card { border-top: 3px solid var(--sage); margin-bottom: 1.25rem; }
+.quality-card .bilingual:last-child { margin-bottom: 0; }
+.series-card .bilingual { display: block; margin-bottom: .6rem; }
+.series-card .en { margin-top: .8rem; }
+.img-figure { margin: 1.65rem auto; text-align: center; max-width: 100%; }
+.img-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  border-radius: .55rem;
+  box-shadow: var(--shadow-sm);
+}
+.img-figure img[role=button] { cursor: zoom-in; }
+.img-figure figcaption, .image-series > figcaption {
+  margin: .65rem auto 0;
+  max-width: 46rem;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.img-figure:not(.turn-right) img { max-width: min(100%, 44rem); }
+.image-series {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: 1.25rem;
+  margin: 1.5rem auto;
+}
+.image-series.series-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.image-series.series-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.image-series > .img-figure { margin: 0; }
+.image-series > :not(.img-figure) { grid-column: 1/-1; }
+.series-card .img-figure { margin-top: .5rem; margin-bottom: 1rem; }
+.turn-frame { position: relative; margin: auto; width: min(100%, var(--photo-width)); }
+.turn-frame::before { content: ''; display: block; padding-top: var(--turned); }
+.turn-frame img { position: absolute; left: 50%; top: 50%; max-width: none; width: var(--turned); transform: translate(-50%,-50%) rotate(90deg); }
+
+/* 目录及大图共用原生对话框，焦点和 Esc 由浏览器管理。 */
+html.reading-dialog { overflow: hidden; }
+dialog {
+  position: fixed;
+  margin: auto;
+  color: var(--text);
+  background: var(--cream);
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: 86vh;
+  max-height: 86dvh;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #17271c99; }
+.dialog-head {
+  display: flex;
+  position: sticky;
+  top: 0;
+  justify-content: space-between;
+  align-items: center;
+  padding: .65rem 1.25rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.dialog-head h2 { font-size: 1.15rem; }
+.dialog-head button { border: 1px solid var(--sage); font-size: .875rem; }
+#contents nav { padding: .25rem 1.25rem 1.25rem; }
+#contents summary { cursor: pointer; padding: .65rem 0; font-weight: 600; color: var(--sage-dark); }
+#contents details + details { border-top: 1px solid var(--line); }
+#contents a { display: block; padding: .4rem .7rem; border-radius: .35rem; font-size: .94rem; color: var(--text); }
+#contents a.sub { padding-left: 1.6rem; color: var(--text-light); }
+#contents a:hover, #contents a:focus { background: #e2e8dc; }
+#contents .entries { margin-bottom: .8rem; }
+#contents .references { display: flex; flex-wrap: wrap; padding: .45rem 0; }
+#contents .references a { margin: .2rem .45rem .2rem 0; color: var(--sage-dark); border: 1px solid #c0cdbc; font-size: .875rem; }
+#photo-viewer {
+  background: transparent;
+  color: white;
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 98vh;
+  max-height: 98dvh;
+  box-shadow: none;
+}
+#photo-viewer::backdrop { background: #10130ff2; }
+#photo-viewer button { margin: .25rem .3rem .8rem auto; display: block; color: white; border: 1px solid #cedaca; }
+#photo-viewer button:hover { background: #415747; }
+#photo-viewer img { display: block; width: 100%; height: 73vh; height: 73dvh; object-fit: contain; cursor: zoom-out; }
+#photo-viewer img.turned { width: 73vh; width: 73dvh; height: 93vw; transform: rotate(90deg); }
+.photo-stage { display: grid; place-items: center; grid-template-columns: minmax(0,1fr); }
+.photo-stage.turned { height: 73vh; height: 73dvh; grid-template-rows: 100%; grid-template-columns: 100%; }
+#photo-viewer figcaption { text-align: center; padding: .7rem .3rem; font-size: .95rem; max-width: 54rem; margin: auto; }
+#photo-viewer :focus-visible { outline-color: white; }
+@media (max-width: 768px) {
+  .reader-controls:not([hidden]) { justify-content: space-between; width: 100%; gap: .3rem; }
+  [data-reading] .chapter-links { display: none; }
+  .reader-controls button { padding-left: clamp(.55rem, 3vw, 1rem); padding-right: clamp(.55rem, 3vw, 1rem); }
+  .chapter { padding-top: 1rem; }
+  .chapter h2 { font-size: 1.35rem; }
+  .chapter h3 { font-size: 1.14rem; margin-top: 1.75rem; }
+  .chapter h4 { font-size: 1.03rem; }
+  .bilingual { display: block; }
+  .bilingual > .zh { border: 0; padding: 0; }
+  .bilingual > .en { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+  [data-reading=en] .bilingual > .en { padding-top: 0; border: none; }
+  .series-grid, .quality-grid, .image-series { grid-template-columns: minmax(0, 1fr); }
+  .image-series.series-3, .image-series.series-4 { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+  .image-series.series-3 > .img-figure:last-child { grid-column: 1/-1; }
+  .img-figure figcaption { font-size: .85rem; }
+  .chapter th, .chapter td { padding: .5rem; }
+  .drill-card th[scope=row] { padding-left: 0; width: 4.8em; }
+  .drill-card td { padding-right: 0; }
+  .drill-card { padding: .9rem; }
+  .note-box { padding: .9rem 1rem; }
+  .page-hero .en-subtitle { font-size: 1.05rem; }
+}
+@media (max-width: 360px) {
+  .reader-controls button { padding-left: .55rem; padding-right: .55rem; }
+}
+@media print {
+  body { padding-top: 0; }
+  .nav, .textbook-nav, .toggle-en, dialog { display: none !important; }
+  .img-figure, .series-card, tr { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+}
+
+/* 中英文各占独立列的原书表格 */
+[data-reading=zh] .paired-columns:not(.expanded) [lang=en],
+[data-reading=en] .paired-columns tr > :nth-child(2) { display: none; }
+.paired-table .toggle-en { margin: 0 0 .45rem auto; }
+.chapter table caption { color: var(--text-light); font-size: .9rem; padding-bottom: .5rem; }
+.img-figure.diagram img { width: min(100%, 30rem); }
+@media (max-width: 768px) {
+  .drill-card[data-diagram] { padding-left: 0; padding-right: 0; overflow: hidden; }
+  .drill-card[data-diagram] > :not(.diagram), .diagram figcaption { margin-left: .85rem; margin-right: .85rem; }
+  .diagram img { border-radius: 0; }
+}
+
+/* 窄屏把四栏训练表按行排列，每一项仍显示相应的列名。 */
+@media (max-width: 600px) {
+  .compact-table table, .compact-table tbody, .compact-table tr, .compact-table td { display: block; }
+  .compact-table tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compact-table tr:not(:first-child) { margin: 1rem 0; border-radius: var(--radius); background: white; overflow: hidden; }
+  .compact-table td { padding: .7rem 1rem; }
+  .compact-table td:first-child { background: #dfe7db; color: #354e37; font-weight: 600; }
+  .compact-table td:not(:first-child)::before { content: attr(data-zh); color: var(--sage-dark); font-weight: 600; display: block; }
+  [data-reading=en] .compact-table td:not(:first-child)::before { content: attr(data-en); }
+}

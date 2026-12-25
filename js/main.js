@@ -1,55 +1,35 @@
-/**
- * 软曲守门技术 — 交互逻辑
- */
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  // 导航栏滚动效果
+/* 以实际高度为准，避免换行、字体缩放或手机横竖屏切换遮住跳转目标。 */
+(() => {
   const nav = document.getElementById('nav');
+  const chapters = document.getElementById('textbook-nav');
+  const root = document.documentElement;
+  function measure() {
+    root.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+    if (chapters) root.style.setProperty('--chapter-height', chapters.offsetHeight + 'px');
+  }
   if (nav) {
-    const onScroll = () => {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    measure();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measure);
+      observer.observe(nav);
+      if (chapters) observer.observe(chapters);
+    } else window.addEventListener('resize', measure);
+    const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 50);
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
   }
+})();
 
-  // 卡片点击涟漪效果
-  document.querySelectorAll('.card, .content-item, .video-card').forEach(el => {
-    el.addEventListener('click', function (e) {
-      // 只在有链接父元素时处理，或者作为独立点击目标
-      const anchor = this.closest('a');
-      if (!anchor) return;
-
-      const ripple = document.createElement('span');
-      ripple.style.cssText = `
-        position: absolute;
-        width: 20px; height: 20px;
-        background: rgba(139, 168, 136, 0.2);
-        border-radius: 50%;
-        transform: scale(0);
-        animation: ripple 0.6s ease-out;
-        pointer-events: none;
-        left: ${e.clientX - this.getBoundingClientRect().left - 10}px;
-        top: ${e.clientY - this.getBoundingClientRect().top - 10}px;
-      `;
-      this.style.position = 'relative';
-      this.style.overflow = 'hidden';
-      this.appendChild(ripple);
-      ripple.addEventListener('animationend', () => ripple.remove());
-    });
+// 保留首页和教材卡片原有的点击反馈。键盘激活时使用焦点轮廓。
+document.querySelectorAll('a.card, a.content-item').forEach(card => {
+  card.addEventListener('click', event => {
+    if (event.detail === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = card.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'card-ripple';
+    ripple.style.left = (event.clientX - bounds.left - 10) + 'px';
+    ripple.style.top = (event.clientY - bounds.top - 10) + 'px';
+    ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    card.append(ripple);
   });
-
-  // 注入涟漪动画关键帧
-  if (!document.getElementById('ripple-style')) {
-    const style = document.createElement('style');
-    style.id = 'ripple-style';
-    style.textContent = `
-      @keyframes ripple {
-        to { transform: scale(30); opacity: 0; }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
 });

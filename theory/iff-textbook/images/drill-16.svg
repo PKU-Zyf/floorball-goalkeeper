@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 538" width="360" height="538" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle" font-size="15" fill="#163e36">
+  <title id="title">练习 16 · 三角移动</title>
+  <desc id="description">从守门员区外起步，以面向球场的门将为准，先右移，再左移，回到起点。下图加入三路射门。</desc>
+  <defs>
+    <marker id="run" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#163e36"/></marker>
+    <marker id="shot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9b4222"/></marker>
+  </defs>
+  <rect width="360" height="538" fill="#fffdf7"/>
+  <text x="180" y="25" font-size="15" fill="#163e36" font-weight="600">A　教练指向，门将移动</text>
+  <rect x="12" y="37" width="336" height="208" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <rect x="131" y="65" width="98" height="78" fill="#f0f4ea" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <rect x="155.5" y="78" width="49" height="19.5" fill="#c7e4d7" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <path d="M164 78h32" stroke="#163e36" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+  <circle cx="180" cy="149" r="13" fill="#163e36" stroke="#163e36" stroke-width="1.5"/>
+  <text x="180" y="154" font-size="14" fill="white" font-weight="600">G</text>
+  <path d="M163 141L125 108" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M133 99H227" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M235 108L197 141" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <text x="180" y="218" font-size="15" fill="#163e36" font-weight="600">教练 C</text>
+  <text x="180" y="276" font-size="15" fill="#163e36" font-weight="600">B　移动到位后接射门</text>
+  <rect x="12" y="288" width="336" height="236" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <rect x="131" y="418" width="98" height="78" fill="#f0f4ea" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <rect x="155.5" y="463.5" width="49" height="19.5" fill="#c7e4d7" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <path d="M164 483h32" stroke="#163e36" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+  <circle cx="180" cy="413" r="13" fill="#163e36" stroke="#163e36" stroke-width="1.5"/>
+  <text x="180" y="418" font-size="14" fill="white" font-weight="600">G</text>
+  <path d="M197 421L235 454" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M227 463H133" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M125 454L163 421" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M299 346l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="299" y="370" font-size="14" fill="#163e36" font-weight="600">1</text>
+  <path d="M61 346l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="61" y="370" font-size="14" fill="#163e36" font-weight="600">2</text>
+  <path d="M180 298l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="180" y="322" font-size="14" fill="#163e36" font-weight="600">3</text>
+  <path d="M287 378L240 436" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M287 378L240 436" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M73 378L120 436" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M73 378L120 436" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M180 335V391" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M180 335V391" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+</svg>

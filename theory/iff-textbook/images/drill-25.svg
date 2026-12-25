@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 445" width="360" height="445" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle" font-size="15" fill="#163e36">
+  <title id="title">练习 25 · 两块小场地</title>
+  <desc id="description">上下两块场地各自进行横向三对三，绿色矩形表示小球门，圆形与三角形分别表示两队。</desc>
+  <defs>
+
+  </defs>
+  <rect width="360" height="445" fill="#fffdf7"/>
+  <rect x="12" y="12" width="336" height="419" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <path d="M12 222H348" stroke="#75978d" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <rect x="26" y="94" width="13" height="46" fill="#c7e4d7" stroke="#29695a" stroke-width="1.4" rx="0"/>
+  <rect x="321" y="94" width="13" height="46" fill="#c7e4d7" stroke="#29695a" stroke-width="1.4" rx="0"/>
+  <path d="M93 61l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="93" y="85" font-size="14" fill="#163e36" font-weight="600"></text>
+  <path d="M221 83l16 28h-32Z" fill="#fff" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="221" y="107" font-size="14" fill="#163e36" font-weight="600"></text>
+  <path d="M153 162l16 28h-32Z" fill="#fff" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="153" y="186" font-size="14" fill="#163e36" font-weight="600"></text>
+  <circle cx="140" cy="70" r="14" fill="#fff" stroke="#163e36" stroke-width="1.5"/>
+  <text x="140" y="75" font-size="14" fill="#163e36" font-weight="600"></text>
+  <circle cx="247" cy="149" r="14" fill="#fff" stroke="#163e36" stroke-width="1.5"/>
+  <text x="247" y="154" font-size="14" fill="#163e36" font-weight="600"></text>
+  <circle cx="104" cy="125" r="14" fill="#fff" stroke="#163e36" stroke-width="1.5"/>
+  <text x="104" y="130" font-size="14" fill="#163e36" font-weight="600"></text>
+  <rect x="26" y="303" width="13" height="46" fill="#c7e4d7" stroke="#29695a" stroke-width="1.4" rx="0"/>
+  <rect x="321" y="303" width="13" height="46" fill="#c7e4d7" stroke="#29695a" stroke-width="1.4" rx="0"/>
+  <path d="M93 270l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="93" y="294" font-size="14" fill="#163e36" font-weight="600"></text>
+  <path d="M221 292l16 28h-32Z" fill="#fff" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="221" y="316" font-size="14" fill="#163e36" font-weight="600"></text>
+  <path d="M153 371l16 28h-32Z" fill="#fff" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="153" y="395" font-size="14" fill="#163e36" font-weight="600"></text>
+  <circle cx="140" cy="279" r="14" fill="#fff" stroke="#163e36" stroke-width="1.5"/>
+  <text x="140" y="284" font-size="14" fill="#163e36" font-weight="600"></text>
+  <circle cx="247" cy="358" r="14" fill="#fff" stroke="#163e36" stroke-width="1.5"/>
+  <text x="247" y="363" font-size="14" fill="#163e36" font-weight="600"></text>
+  <circle cx="104" cy="334" r="14" fill="#fff" stroke="#163e36" stroke-width="1.5"/>
+  <text x="104" y="339" font-size="14" fill="#163e36" font-weight="600"></text>
+  <rect x="147" y="208" width="66" height="28" fill="#fffdf7" stroke="#fffdf7" stroke-width="1.4" rx="0"/>
+  <text x="180" y="227" font-size="14" fill="#29695a" font-weight="600">中线</text>
+</svg>

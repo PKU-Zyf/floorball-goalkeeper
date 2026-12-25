@@ -5,16 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="软式曲棍球守门员理论教材——英文教材中文翻译">
   <title>理论教材 — 软曲守门技术</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>“>
+  <style>
+    .content-item-info h2 { margin: 0.3rem 0; font-size: 1.32rem; color: var(--text); }
+    .content-item-info [lang="en"] { font-family: var(--font-en-heading); font-size: 1.1rem; }
+    .content-item-info .card-action { margin-top: 0.35rem; }
+    .translation-note { color: var(--text-light); font-size: 0.9rem; }
+    .translation-note a { text-decoration: underline; text-underline-offset: 0.2em; }
+    @media (max-width: 768px) {
+      .content-list { padding-left: 1rem; padding-right: 1rem; }
+      .content-item { padding: 1.25rem; }
+      .content-item-num { font-size: 1.6rem; }
+    }
+  </style>
 </head>
 <body>
 
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="主导航">
   <div class="nav-inner">
     <a href="/floorball-goalkeeper/" class="nav-brand">🥅 软曲守门技术</a>
     <ul class="nav-links">
-      <li><a href="../theory/" class="active">教材</a></li>
+      <li><a href="../theory/" class="active" aria-current="page">教材</a></li>
       <li><a href="../videos/">视频</a></li>
       <li><a href="../experience/">经验</a></li>
       <li><a href="https://github.com/pku-zyf/floorball-goalkeeper" target="_blank" rel="noopener">GitHub</a></li>
@@ -28,36 +40,32 @@
   <p class="en-subtitle">Goalkeeping Theory &amp; Manuals</p>
 </header>
 
-<section class="content-list">
-
-  <div class="content-item" onclick="location.href='iff-textbook/'" style="cursor:pointer;">
-    <div class="content-item-num">01</div>
+<main class="content-list">
+  <a class="content-item" href="iff-textbook/">
+    <span class="content-item-num" aria-hidden="true">01</span>
     <div class="content-item-info">
-      <span class="meta">IFF 官方教材 · IFF Official Textbook</span>
-      <h3>Special Situations and Goalkeeping</h3>
-      <p class="desc">
-        国际软式曲棍球联合会（IFF）发布的守门员指导文件，共 31 页。已翻译为中文并保留原书插图。
-        内容涵盖装备安全、热身拉伸、三级训练体系（身体素质 → 个人技术 → 个人战术），包含 25 个训练练习。
-      </p>
-      <a href="iff-textbook/" class="card-action" style="display:inline-block;">进入阅读 →</a>
+      <span class="meta">国际软式曲棍球联合会（IFF）</span>
+      <h2>《特殊情境与守门》守门篇节译</h2>
+      <span lang="en">Special Situations and Goalkeeping</span>
+      <p class="desc">从器材与热身开始，按身体素质、个人技术和个人战术三个层次训练。守门篇含 25 个编号练习和一项九球移动控制测试。</p>
+      <p class="meta">选译原书第 15–45 页（共 31 页，对应 PDF 第 14–44 页）。未收录前言、特殊情境篇、结语及参考资料。</p>
+      <span class="card-action">阅读守门篇 →</span>
     </div>
-  </div>
+  </a>
 
-  <div class="content-item" onclick="location.href='goalkeeper-playbook/'" style="cursor:pointer;">
-    <div class="content-item-num">02</div>
+  <a class="content-item" href="goalkeeper-playbook/">
+    <span class="content-item-num" aria-hidden="true">02</span>
     <div class="content-item-info">
-      <span class="meta">Next Level Goaltending 著 · 2023</span>
-      <h3>The Goalkeeper Playbook（守门员宝典）</h3>
-      <p class="desc">
-        由芬兰两位前顶级联赛守门员 Ville Jokinen 与 Tommi Kekkonen 撰写，共 147 页。
-        系统阐述现代软式曲棍球守门的理论、几何建模、技术体系、质量因素分析和比赛情境规划。
-        全书含 100 余幅插图，已翻译为中文，中英对照排版。
-      </p>
-      <a href="goalkeeper-playbook/" class="card-action" style="display:inline-block;">进入阅读 →</a>
+      <span class="meta">Ville Jokinen 与 Tommi Kekkonen 著</span>
+      <h2>《守门员宝典》</h2>
+      <span lang="en">The Goalkeeper Playbook</span>
+      <p class="desc">从球的位置和移动方向判断射门威胁，理解准备姿势与扑救姿势的区别。比赛情境一章分别讨论单刀球、点球和少防多时的选择。</p>
+      <p class="meta">Next Level Goaltending · 2023 年英文第一版 · PDF 共 147 页</p>
+      <span class="card-action">阅读守门员宝典 →</span>
     </div>
-  </div>
-
-</section>
+  </a>
+  <p class="translation-note">本站提供中英对照，初译由 DeepSeek-V4-pro 辅助完成。译文与编者旁注供训练参考，欢迎在 <a href="https://github.com/PKU-Zyf/floorball-goalkeeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 注明章节和页码，提出修订建议。</p>
+</main>
 
 <footer class="footer">
   <div class="footer-links">

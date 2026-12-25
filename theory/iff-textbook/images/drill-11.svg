@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 277" width="360" height="277" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle" font-size="15" fill="#163e36">
+  <title id="title">练习 11 · 反弹射门</title>
+  <desc id="description">门将背向两位射手，面对挡板或墙。两位射手轮流让球反弹后射向球门。</desc>
+  <defs>
+    <marker id="run" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#163e36"/></marker>
+    <marker id="shot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9b4222"/></marker>
+  </defs>
+  <rect width="360" height="277" fill="#fffdf7"/>
+  <rect x="12" y="12" width="336" height="226" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <text x="180" y="43" font-size="15" fill="#163e36" font-weight="600">反向球门</text>
+  <rect x="128" y="59" width="104" height="53" fill="#e9f1ea" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <path d="M128 112H232" stroke="#163e36" stroke-width="4" stroke-linejoin="round" fill="none"/>
+  <path d="M48 59l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="48" y="83" font-size="14" fill="#163e36" font-weight="600">1</text>
+  <path d="M312 59l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="312" y="83" font-size="14" fill="#163e36" font-weight="600">2</text>
+  <circle cx="180" cy="127" r="13" fill="#163e36" stroke="#163e36" stroke-width="1.5"/>
+  <text x="180" y="132" font-size="14" fill="white" font-weight="600">G</text>
+  <text x="180" y="160" font-size="13" fill="#163e36" font-weight="600">面向</text>
+  <path d="M180 165v16" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M29 230H331" stroke="#163e36" stroke-width="4" stroke-linejoin="round" fill="none"/>
+  <text x="180" y="263" font-size="16" fill="#163e36" font-weight="600">挡板或墙面</text>
+  <path d="M55 96L119 228L160 148" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M55 96L119 228L160 148" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M305 96L241 228L200 148" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M305 96L241 228L200 148" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <text x="45" y="183" font-size="14" fill="#163e36" font-weight="600">约 2 m</text>
+  <path d="M23 112h14m-7 0v51m0 33v33m-7 0h14" stroke="#29695a" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+</svg>

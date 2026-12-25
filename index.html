@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="软式曲棍球（floorball）守门员技术——教材翻译、教学视频与实战经验">
   <title>软曲守门技术 — Floorball Goalkeeping</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <!-- <link rel=”icon” href=”data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥅</text></svg>”> -->
   <style>
     /* --- 主页装饰 --- */
     /* Hero 背景：添加细微几何纹理 */
@@ -84,41 +84,49 @@
       pointer-events: none;
     }
 
-    /* Hero 装饰线 */
-    .hero-rule {
+    /* 首屏可直接进入已有的器材和动作章节。 */
+    .hero { min-height: auto; padding: 6.75rem 1.5rem 5rem; }
+    .hero-actions {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-top: 2rem;
+      margin-top: 1.125rem;
     }
-    .hero-rule-line {
-      display: block;
-      width: 60px;
-      height: 1px;
-      background: var(--sage);
-      opacity: 0.5;
+    .hero-actions a {
+      margin: .375rem;
+      border: 1px solid var(--sage-dark);
+      border-radius: 2rem;
+      padding: 0.55rem 1.35rem;
+      font-weight: 500;
     }
-    .hero-rule-dot {
-      display: block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      opacity: 0.7;
+    .hero-actions a:first-child,
+    .hero-actions a:hover,
+    .hero-actions a:focus {
+      background: var(--sage-dark);
+      color: var(--white);
     }
+    .hero-actions a:first-child:hover,
+    .hero-actions a:first-child:focus { background: var(--text); }
+    .hero-scroll {
+      bottom: 1.35rem;
+      flex-direction: row-reverse;
+      padding: 0.45rem 0.8rem;
+      gap: 0.3rem;
+      animation: none;
+    }
+    .hero-scroll svg { width: 16px; height: 16px; }
 
     /* 区域分隔线 */
     .section-divider {
       text-align: center;
       padding: 0 2rem;
-      margin-top: -2rem;
+      line-height: 0;
       position: relative;
     }
     .section-divider svg {
       width: 100%;
       max-width: 600px;
-      height: 40px;
+      height: 22px;
     }
     .section-divider path {
       stroke: var(--sage-light);
@@ -144,6 +152,7 @@
     /* 卡片区域背景纹理 */
     #theory-section {
       position: relative;
+      padding: 1.75rem 0 3rem;
     }
     #theory-section::before {
       content: '';
@@ -158,23 +167,32 @@
       pointer-events: none;
     }
 
-    /* 卡片容器上方的装饰线 */
     .cards-grid {
       position: relative;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2.5rem);
     }
-    .cards-grid::before {
-      content: '';
-      display: block;
-      width: 80px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--sage), transparent);
-      opacity: 0.4;
-      margin: 0 auto 2rem;
-      grid-column: 1 / -1;
+    .card, .card-body {
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body {
+      flex: 1;
+      align-items: flex-start;
+      padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    }
+    .card .card-action { margin-top: auto; }
+    .card .status {
+      margin-left: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-light);
+      vertical-align: middle;
     }
 
     /* 卡片标题装饰小点 */
     .card-body h3 {
+      color: var(--sage-dark);
       position: relative;
       padding-left: 14px;
     }
@@ -194,6 +212,7 @@
     /* 卡片装饰：背景纹理 */
     .card-media {
       position: relative;
+      height: clamp(112px, 16vh, 150px);
     }
     .card-media::before {
       content: '';
@@ -244,23 +263,10 @@
       opacity: 0.8;
     }
 
-    /* 卡片 footer 行动召唤微装饰 */
-    .card-action {
-      position: relative;
-    }
-    .card-action::after {
-      content: '';
-      display: inline-block;
-      width: 0;
-      height: 1px;
-      background: var(--sage);
-      vertical-align: middle;
-      margin-left: 0;
-      transition: all var(--transition);
-    }
-    .card:hover .card-action::after {
-      width: 20px;
-      margin-left: 8px;
+    .card:hover .card-action,
+    .card:focus-visible .card-action {
+      color: var(--white);
+      background: var(--sage-dark);
     }
 
     /* 底部增强装饰 */
@@ -307,10 +313,10 @@
     .friends-links {
       display: flex;
       justify-content: center;
-      gap: 2rem;
       flex-wrap: wrap;
     }
     .friends-links a {
+      margin: .4rem 1rem;
       color: var(--sage-dark);
       font-size: 0.9rem;
       padding: 0.4rem 1rem;
@@ -325,6 +331,17 @@
     }
 
     @media (max-width: 768px) {
+      .hero { padding: 6.5rem 1rem 4.75rem; }
+      .hero h1 { font-size: clamp(1.48rem, 7.5vw, 2.15rem); }
+      .hero .subtitle { font-size: 1rem; margin-bottom: 0.75rem; }
+      .hero .desc { padding: 0.5rem; }
+      .hero-actions { margin-top: 0.75rem; }
+      .hero-actions a { font-size: 0.93rem; padding: 0.55rem 1.1rem; }
+      .hero-scroll { bottom: 1rem; }
+      #theory-section { padding-top: 1rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .card-media { height: 110px; }
+      .card-media svg { width: 58px; height: 58px; }
       .card-media::before,
       .card-media::after { display: none; }
       h1::before,
@@ -340,7 +357,7 @@
 <body>
 
 <!-- 导航栏 -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="主导航">
   <div class="nav-inner">
     <a href="/floorball-goalkeeper/" class="nav-brand">🥅 软曲守门技术</a>
     <ul class="nav-links">
@@ -364,24 +381,23 @@
     <h1>软式曲棍球守门员基础</h1>
     <p class="subtitle">Floorball Goalkeeping Fundamentals</p>
     <p class="desc">
-      北京大学软式曲棍球队守门员知识谱系，致力于为校园软式曲棍球守门员的自我提升提供从基础到进阶的、全面而可靠的参考材料。
+      北京大学软式曲棍球队整理的门将学习资料。跟着动作分解练习移动与扑救，再用比赛录像复盘站位和判断。
     </p>
-    <div class="hero-rule">
-      <span class="hero-rule-line"></span>
-      <span class="hero-rule-dot"></span>
-      <span class="hero-rule-line"></span>
+    <div class="hero-actions">
+      <a href="theory/iff-textbook/#ch1">第一次守门</a>
+      <a href="videos/#technique">按动作查找</a>
     </div>
   </div>
 
-  <div class="hero-scroll">
+  <a class="hero-scroll" href="#theory-section">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M7 13l5 5 5-5"/><path d="M7 6l5 5 5-5"/>
     </svg>
     <span>往下浏览</span>
-  </div>
+  </a>
 </section>
 
-<div class="section-divider">
+<div class="section-divider" aria-hidden="true">
   <svg viewBox="0 0 600 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M0,20 Q75,0 150,20 T300,20 T450,20 T600,20"/>
   </svg>
@@ -401,7 +417,7 @@
         <div class="card-body">
           <h3>理论教材</h3>
           <p>
-            收录了两本权威的软曲门将教材——IFF 官方守门员指导文档和芬兰顶级门将合著的 <em>The Goalkeeper Playbook</em>。英文原文和中文翻译对照排版。目前翻译工作由 DeepSeek-V4-pro 辅助完成，仅供参考，欢迎提出完善意见！
+            两本中英对照教材，从护具、热身讲到站位与扑救。训练时可对照图示布置练习。
           </p>
           <span class="card-action">进入学习 →</span>
         </div>
@@ -416,7 +432,7 @@
         <div class="card-body">
           <h3>教学视频</h3>
           <p>
-            收集 B 站上软曲守门相关的 16 支教学视频，按基础教学、热身训练、技术训练、实战视频、规则介绍等主题分类。
+            从 16 个视频中找动作示范，跟练热身、跪姿移动与点球扑救，也可回看比赛片段。
           </p>
           <span class="card-action">观看视频 →</span>
         </div>
@@ -430,11 +446,11 @@
           </svg>
         </div>
         <div class="card-body">
-          <h3>实战经验</h3>
+          <h3>实战经验<span class="status">征集中</span></h3>
           <p>
-            北京大学软式曲棍球队男队和女队守门员的比赛心得记录。目前正在整理积累中，欢迎大家分享自己的实战经验！
+            跟着队内复盘提纲回看一次进攻，记录门将和后卫的分工，想好下次如何应对。
           </p>
-          <span class="card-action">查看经验 →</span>
+          <span class="card-action">查看复盘提纲 →</span>
         </div>
       </a>
     </div>
@@ -445,7 +461,7 @@
 <section class="friends-section">
   <p class="friends-title">友情链接</p>
   <div class="friends-links">
-    <a href="https://pku-floorball.github.io/pkufloorball/htmls/3-association/2-rk-cup/25-rk-cup/main.html" target="_blank" rel="noopener">北京大学软式曲棍球协会</a>
+    <a href="https://pku-floorball.github.io/pkufloorball/htmls/3-association/2-rk-cup/25-rk-cup/main.html" target="_blank" rel="noopener">北大软曲协会 · 2025 新生杯</a>
     <a href="https://zjz1214.github.io/floorball-training/" target="_blank" rel="noopener">软式曲棍球训练手册</a>
   </div>
 </section>
@@ -453,7 +469,6 @@
 <!-- 底部 -->
 <footer class="footer">
   <div class="footer-links">
-    <!-- <a href="https://github.com/pku-zyf/floorball-goalkeeper" target="_blank" rel="noopener">GitHub</a> -->
     <a href="https://github.com/pku-zyf" target="_blank" rel="noopener">GitHub: pku-zyf</a>
   </div>
   <p>Built with ❤️ for Floorball Goalkeepers · PKU Floorball Team</p>

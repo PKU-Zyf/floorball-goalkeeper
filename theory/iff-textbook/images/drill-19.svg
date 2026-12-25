@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle" font-size="15" fill="#163e36">
+  <title id="title">练习 19 · 接射门后起身掷球</title>
+  <desc id="description">两名球员分站左右两侧。门将在守门员区前接住 1 号的射门，起身掷给 2 号，随后反向重复。</desc>
+  <defs>
+    <marker id="pass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#006863"/></marker>
+    <marker id="shot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9b4222"/></marker>
+  </defs>
+  <rect width="360" height="270" fill="#fffdf7"/>
+  <text x="180" y="26" font-size="15" fill="#163e36" font-weight="600">第一次传接</text>
+  <rect x="12" y="40" width="336" height="216" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <rect x="131" y="150" width="98" height="78" fill="#f0f4ea" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <rect x="155.5" y="195.5" width="49" height="19.5" fill="#c7e4d7" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <path d="M164 215h32" stroke="#163e36" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+  <circle cx="180" cy="176" r="13" fill="#163e36" stroke="#163e36" stroke-width="1.5"/>
+  <text x="180" y="181" font-size="14" fill="white" font-weight="600">G</text>
+  <path d="M47 53l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="47" y="77" font-size="14" fill="#163e36" font-weight="600">1</text>
+  <path d="M313 53l16 28h-32Z" fill="#fff" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="313" y="77" font-size="14" fill="#163e36" font-weight="600">2</text>
+  <path d="M64 82L162 162" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M64 82L162 162" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M198 162L293 82" stroke="#006863" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#pass)" stroke-dasharray="6 4"/>
+  <text x="77" y="150" font-size="14" fill="#9b4222" font-weight="600">射门</text>
+  <text x="285" y="150" font-size="14" fill="#006863" font-weight="600">门将掷球</text>
+</svg>

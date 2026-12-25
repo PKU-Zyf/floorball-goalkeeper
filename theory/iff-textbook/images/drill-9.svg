@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif" text-anchor="middle" font-size="15" fill="#163e36">
+  <title id="title">练习 9 · 编号射门与三路启动</title>
+  <desc id="description">上图四人分区射门，下图三列依次为手腕射门、单刀、大力击射。</desc>
+  <defs>
+    <marker id="run" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#163e36"/></marker>
+    <marker id="shot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#9b4222"/></marker>
+  </defs>
+  <rect width="360" height="520" fill="#fffdf7"/>
+  <text x="180" y="25" font-size="15" fill="#163e36" font-weight="600">A　听号射门</text>
+  <rect x="12" y="37" width="336" height="196" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <rect x="131" y="65" width="98" height="78" fill="#f0f4ea" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <rect x="155.5" y="78" width="49" height="19.5" fill="#c7e4d7" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <path d="M164 78h32" stroke="#163e36" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+  <path d="M46 135l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="46" y="159" font-size="14" fill="#163e36" font-weight="600">1</text>
+  <path d="M314 135l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="314" y="159" font-size="14" fill="#163e36" font-weight="600">2</text>
+  <path d="M119 183l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="119" y="207" font-size="14" fill="#163e36" font-weight="600">3</text>
+  <path d="M241 183l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="241" y="207" font-size="14" fill="#163e36" font-weight="600">4</text>
+  <path d="M64 140L139 101" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M64 140L139 101" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M296 140L221 101" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M296 140L221 101" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M129 182L166 125" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M129 182L166 125" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M231 182L194 125" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M231 182L194 125" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <circle cx="180" cy="98" r="13" fill="#163e36" stroke="#163e36" stroke-width="1.5"/>
+  <text x="180" y="103" font-size="14" fill="white" font-weight="600">G</text>
+  <text x="180" y="264" font-size="15" fill="#163e36" font-weight="600">B　三路启动</text>
+  <rect x="12" y="276" width="336" height="230" fill="none" stroke="#75978d" stroke-width="1.4" rx="22"/>
+  <rect x="131" y="400" width="98" height="78" fill="#f0f4ea" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <rect x="155.5" y="445.5" width="49" height="19.5" fill="#c7e4d7" stroke="#75978d" stroke-width="1.4" rx="0"/>
+  <path d="M164 465h32" stroke="#163e36" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+  <path d="M55 284l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="55" y="308" font-size="14" fill="#163e36" font-weight="600">1</text>
+  <path d="M180 284l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="180" y="308" font-size="14" fill="#163e36" font-weight="600">2</text>
+  <path d="M305 284l16 28h-32Z" fill="#b7e4d8" stroke="#163e36" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="305" y="308" font-size="14" fill="#163e36" font-weight="600">3</text>
+  <circle cx="180" cy="443" r="13" fill="#163e36" stroke="#163e36" stroke-width="1.5"/>
+  <text x="180" y="448" font-size="14" fill="white" font-weight="600">G</text>
+  <path d="M55 320q22 6 7 15t12 15q15 4 14 18" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M180 320q-14 11 0 23t0 23t0 24t0 27" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M305 320q-22 6 -7 15t-12 15q-15 4 -14 18" stroke="#163e36" stroke-width="2.2" stroke-linejoin="round" fill="none" marker-end="url(#run)"/>
+  <path d="M92 376L158 437" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M92 376L158 437" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+  <path d="M268 376L202 437" stroke="#9b4222" stroke-width="4.8" stroke-linejoin="round" fill="none" marker-end="url(#shot)"/>
+  <path d="M268 376L202 437" stroke="#fffdf7" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+</svg>
