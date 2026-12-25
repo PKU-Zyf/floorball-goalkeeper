@@ -7,6 +7,7 @@
   <title>软曲守门技术｜Floorball Goalkeeping</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="preload" as="image" href="images/goalkeeping-guides.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/goalkeeper-right-save.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css?v=3">
   <style>
     /* --- 主页装饰 --- */
@@ -140,15 +141,16 @@
       opacity: 0.5;
     }
 
-    /* 三张插画共用一张方形图，上中下各占三分之一。
-       图片稍大于容器，避开相邻插画的边缘。 */
+    /* 教材和复盘沿用原图的上、下两个区域，扑救示范使用独立插画。 */
     .card-media {
       width: 100%;
       height: auto;
       aspect-ratio: 2.35;
       background: #eee1cd url("images/goalkeeping-guides.webp") 50% 1% / auto 316% no-repeat;
     }
-    .card-media.save { background-color: #c5d5b4; background-position-y: 50%; }
+    .card-media.save {
+      background: #c5d5b4 url("images/goalkeeper-right-save.webp") center / cover no-repeat;
+    }
     .card-media.tactics { background-color: #f5dab8; background-position-y: 98.6%; }
 
     /* 卡片 hover 时标题点变色 */
